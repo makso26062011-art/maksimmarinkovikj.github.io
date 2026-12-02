@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maksim | The Internet's Problem</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #080b12;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 100px 20px 65px;
+    background: radial-gradient(circle, #142c50, #080b12 70%);
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    margin-bottom: 10px;
+}
+
+.blue { color: #43a5ff; }
+
+p { color: #b6c3d5; line-height: 1.7; }
+
+button {
+    background: #1685e9;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px;
+    transition: .2s;
+}
+
+button:hover {
+    background: #46a5ff;
+    transform: translateY(-3px);
+}
+
+section {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.card {
+    background: #111a29;
+    border: 1px solid #243c5b;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 15px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.fact {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+footer {
+    padding: 35px;
+    color: #718096;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>WELCOME TO MY LITTLE CORNER OF THE INTERNET</p>
+    <h1>I'm <span class="blue">Maksim.</span></h1>
+    <h2>Professional overthinker. Amateur genius.</h2>
+    <p>Somehow building things, playing games and surviving school.</p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        Get to know me ↓
+    </button>
+</header>
+
+<section id="about">
+    <h2>Who am I?</h2>
+    <div class="card">
+        <p>
+        I'm Maksim. I like technology, basketball, cars, gaming
+        and pretty much anything that involves making something
+        work better than it was supposed to.
+        </p>
+        <p>
+        Currently interested in AI, programming and building my
+        own personal assistant. Yes, basically trying to create Jarvis.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>Things I like</h2>
+    <div class="grid">
+        <div class="card"><div class="fact">🏀</div>Basketball</div>
+        <div class="card"><div class="fact">🏎️</div>Formula 1</div>
+        <div class="card"><div class="fact">🎮</div>Gaming</div>
+        <div class="card"><div class="fact">🤖</div>Artificial Intelligence</div>
+        <div class="card"><div class="fact">💻</div>Programming</div>
+        <div class="card"><div class="fact">🚗</div>Cars</div>
+    </div>
+</section>
+
+<section>
+    <h2>Random Maksim Facts</h2>
+    <div class="card">
+        <h3 id="fact">Click below. You might regret it.</h3>
+        <button onclick="randomFact()">Reveal a fact</button>
+    </div>
+</section>
+
+<section>
+    <h2>How bored are you?</h2>
+    <div class="card">
+        <h3 id="counter">0</h3>
+        <p>Times you've clicked this button.</p>
+        <button onclick="clickCounter()">Click me</button>
+    </div>
+</section>
+
+<section>
+    <h2>Important scientific experiment</h2>
+    <div class="card">
+        <p>Should Maksim be given unlimited money?</p>
+        <button onclick="vote('yes')">YES</button>
+        <button onclick="vote('no')">NO</button>
+        <h3 id="result"></h3>
+    </div>
+</section>
+
+<section>
+    <button onclick="secret()">⚠️ DO NOT CLICK</button>
+</section>
+
+<footer>
+    Made by Maksim. Probably could have been doing homework instead.
+    <br><br>
+    © 2026
+</footer>
+
+<script>
+const facts = [
+    "Probably thinking about something completely unnecessary.",
+    "Wants to build Jarvis. Tony Stark would understand.",
+    "Can turn a simple project into a 3-week project.",
+    "Basketball is not just a hobby.",
+    "Has approximately 47 unfinished ideas.",
+    "Formula 1 is a perfectly reasonable personality trait.",
+    "Still wondering how this website works."
+];
+
+function randomFact() {
+    document.getElementById("fact").textContent =
+        facts[Math.floor(Math.random() * facts.length)];
+}
+
+let clicks = 0;
+
+function clickCounter() {
+    clicks++;
+    document.getElementById("counter").textContent = clicks;
+}
+
+function vote(answer) {
+    document.getElementById("result").textContent =
+        answer === "yes"
+        ? "Correct. Democracy has spoken. 😂"
+        : "Your vote has been rejected. 😂";
+}
+
+function secret() {
+    alert("You have discovered absolutely nothing. Congratulations. 💀");
+}
+</script>
+
+</body>
+</html>
